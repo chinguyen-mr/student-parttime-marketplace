@@ -7,10 +7,10 @@ export const STATUS_MAP = {
   // Applications & Moderation
   PENDING: { label: 'Chờ duyệt', color: '#B45309', bg: '#FEF3C7', border: '#FDE68A' },
   APPLIED: { label: 'Chờ duyệt', color: '#B45309', bg: '#FEF3C7', border: '#FDE68A' },
-  ACCEPTED: { label: 'Đã duyệt', color: '#047857', bg: '#D1FAE5', border: '#A7F3D0' },
+  ACCEPTED: { label: 'Được nhận', color: '#047857', bg: '#D1FAE5', border: '#A7F3D0' },
   APPROVED: { label: 'Đã duyệt', color: '#047857', bg: '#D1FAE5', border: '#A7F3D0' },
   REJECTED: { label: 'Bị từ chối', color: '#B91C1C', bg: '#FEE2E2', border: '#FECACA' },
-  SHORTLISTED: { label: 'Đã vào danh sách rút gọn', color: '#1D4ED8', bg: '#DBEAFE', border: '#BFDBFE' },
+  SHORTLISTED: { label: 'Hồ sơ đã được duyệt', color: '#1D4ED8', bg: '#DBEAFE', border: '#BFDBFE' },
   WITHDRAWN: { label: 'Đã rút hồ sơ', color: '#4B5563', bg: '#F3F4F6', border: '#E5E7EB' },
   REVIEWING: { label: 'Đang xem xét', color: '#6D28D9', bg: '#EDE9FE', border: '#DDD6FE' },
   

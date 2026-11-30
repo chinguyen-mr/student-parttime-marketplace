@@ -42,7 +42,7 @@ import { CountUp } from '../../components/motion';
 const APPLICATION_STATUS_LABEL = {
   PENDING: 'Chờ duyệt',
   REVIEWING: 'Đang xem xét',
-  SHORTLISTED: 'Vào vòng trong',
+  SHORTLISTED: 'Hồ sơ đã được duyệt',
   ACCEPTED: 'Đã nhận',
   REJECTED: 'Bị từ chối',
   WITHDRAWN: 'Đã rút',
@@ -1211,7 +1211,7 @@ export default function StudentDashboardPage({
                     disabled={appsLoading || applications.length === 0}
                     onError={() => showToast && showToast('Xuất file thất bại', 'error')}
                     getReport={() => {
-                      const S = { PENDING: 'Chờ duyệt', REVIEWING: 'Đang xem xét', SHORTLISTED: 'Vào vòng phỏng vấn', ACCEPTED: 'Được nhận', REJECTED: 'Bị từ chối', WITHDRAWN: 'Đã rút hồ sơ' };
+                      const S = { PENDING: 'Chờ duyệt', REVIEWING: 'Đang xem xét', SHORTLISTED: 'Hồ sơ đã được duyệt', ACCEPTED: 'Được nhận', REJECTED: 'Bị từ chối', WITHDRAWN: 'Đã rút hồ sơ' };
                       const n = (s) => filteredApplications.filter(a => a.status === s).length;
                       return {
                         title: 'Danh sách đơn ứng tuyển',

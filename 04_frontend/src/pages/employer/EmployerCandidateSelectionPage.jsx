@@ -241,7 +241,7 @@ export default function EmployerCandidateSelectionPage({
               {!loading && eligibleCandidates.length === 0 && (
                 <tr>
                   <td colSpan={4} style={{ padding: '22px 14px', textAlign: 'center', color: '#64748B' }}>
-                    Tin này chưa có ứng viên đang chờ hoặc đã rút gọn để tuyển chọn.
+                    Tin này chưa có ứng viên đang chờ hoặc đã duyệt để tuyển chọn.
                   </td>
                 </tr>
               )}
@@ -284,7 +284,7 @@ export default function EmployerCandidateSelectionPage({
                         border: '1px solid',
                         borderColor: cand.status === 'SHORTLISTED' ? '#A7F3D0' : '#C7D2FE'
                       }}>
-                        {cand.status}
+                        {{ SHORTLISTED: 'Đã duyệt', REVIEWING: 'Đang xem xét', PENDING: 'Chờ duyệt', APPLIED: 'Chờ duyệt', SUBMITTED: 'Chờ duyệt' }[cand.status] || cand.status}
                       </span>
                     </td>
                   </tr>

@@ -8,7 +8,7 @@ import ExportMenu from '../../components/common/ExportMenu';
 const STATUS_BADGE = {
   PENDING: { label: 'Chờ duyệt', bg: '#FEF3C7', color: '#78350F' },
   REVIEWING: { label: 'Đang xem xét', bg: '#E0F2FE', color: '#075985' },
-  SHORTLISTED: { label: 'Rút gọn', bg: '#ECFDF5', color: '#065F46' },
+  SHORTLISTED: { label: 'Đã duyệt', bg: '#ECFDF5', color: '#065F46' },
   ACCEPTED: { label: 'Đã nhận', bg: '#DCFCE7', color: '#14532D' },
   REJECTED: { label: 'Từ chối', bg: '#FEE2E2', color: '#7F1D1D' },
 };
@@ -94,12 +94,23 @@ export default function EmployerApplicantsPage({
       if (appFilter === 'PENDING' && app.status !== 'PENDING') return false;
       if (appFilter === 'SHORTLISTED' && app.status !== 'SHORTLISTED') return false;
       if (appFilter === 'REJECTED' && app.status !== 'REJECTED') return false;
+      if (appFilter === 'WITHDRAWN' && app.status !== 'WITHDRAWN') return false;
       return true;
     });
   }, [applications, currentJobId, appFilter]);
 
   // Handle Mark Shortlist / Reviewing
   const handleUpdateApplicationStatus = async (appId, newStatus) => {
+    let note;
+    if (newStatus === 'REJECTED') {
+      const input = window.prompt('Lý do từ chối hồ sơ (sinh viên sẽ nhận được thông báo kèm lý do):', 'Không phù hợp tiêu chí tuyển dụng hiện tại.');
+      if (input === null) return; // bấm Hủy
+      note = input.trim();
+      if (!note) {
+        showToast('Vui lòng nhập lý do từ chối.', 'error');
+        return;
+      }
+    }
     try {
       const res = await fetch(`${API_BASE}/applications/${appId}/status`, {
         method: 'PATCH',
@@ -107,12 +118,12 @@ export default function EmployerApplicantsPage({
           'Content-Type': 'application/json',
           Authorization: `Bearer ${currentUser.token}`
         },
-        body: JSON.stringify({ status: newStatus })
+        body: JSON.stringify({ status: newStatus, note })
       });
       const data = await res.json();
       if (!res.ok || !data.success) throw new Error(data.message || 'Không cập nhật được trạng thái hồ sơ.');
-      showToast(`Đã cập nhật trạng thái hồ sơ thành: ${newStatus}`, 'success');
-      setApplications(prev => prev.map(a => a.id === appId ? { ...a, status: newStatus } : a));
+      showToast(newStatus === 'REJECTED' ? 'Đã từ chối hồ sơ.' : 'Đã duyệt hồ sơ.', 'success');
+      setApplications(prev => prev.map(a => a.id === appId ? { ...a, status: newStatus, rejection_reason: data.data?.rejection_reason ?? a.rejection_reason } : a));
     } catch (err) {
       // Không đổi giao diện khi server chưa lưu — trước đây báo "thành công" dù API lỗi
       showToast(formatApiError(err, 'Không cập nhật được trạng thái hồ sơ'), 'error');
@@ -178,6 +189,17 @@ export default function EmployerApplicantsPage({
     setViewingStudent(student);
   };
 
+  // Hồ sơ chụp lúc nộp đơn (đơn cũ có thể không có) — chỉ hiển thị dữ liệu thật, không điền dữ liệu mẫu
+  const snap = (() => {
+    const s = viewingStudent?.profile_snapshot;
+    if (!s) return {};
+    if (typeof s === 'string') { try { return JSON.parse(s); } catch { return {}; } }
+    return s;
+  })();
+  const viewSkills = snap.skills
+    ? (Array.isArray(snap.skills) ? snap.skills : String(snap.skills).split(',')).map(s => String(s).trim()).filter(Boolean)
+    : [];
+
   return (
     <div style={{ width: '100%', maxWidth: 'none', paddingBottom: 60 }}>
       {/* Top Header */}
@@ -207,14 +229,14 @@ export default function EmployerApplicantsPage({
                 rows = rows.concat((data.data || []).map(a => ({ ...a, job_title: j.title })));
               }
               if (appFilter !== 'ALL') rows = rows.filter(a => a.status === appFilter);
-              const APP_STATUS = { PENDING: 'Chờ xem xét', REVIEWING: 'Đang xem xét', SHORTLISTED: 'Vào vòng phỏng vấn', ACCEPTED: 'Đã nhận', REJECTED: 'Từ chối', WITHDRAWN: 'Ứng viên rút hồ sơ' };
+              const APP_STATUS = { PENDING: 'Chờ xem xét', REVIEWING: 'Đang xem xét', SHORTLISTED: 'Đã duyệt', ACCEPTED: 'Đã nhận', REJECTED: 'Từ chối', WITHDRAWN: 'Ứng viên rút hồ sơ' };
               const n = (s) => rows.filter(a => a.status === s).length;
               return {
                 title: 'Báo cáo hồ sơ ứng tuyển',
                 subtitle: `Tin tuyển dụng: ${currentJobId === 'ALL' ? 'Tất cả' : targetJobs[0]?.title || currentJobId} · Trạng thái: ${appFilter === 'ALL' ? 'Tất cả' : APP_STATUS[appFilter]}`,
                 fileName: 'ho-so-ung-tuyen',
                 author: currentUser?.full_name,
-                summary: [['Tổng hồ sơ', rows.length], ['Chờ / đang xem xét', n('PENDING') + n('REVIEWING')], ['Vào vòng phỏng vấn', n('SHORTLISTED')], ['Đã nhận', n('ACCEPTED')], ['Từ chối / rút', n('REJECTED') + n('WITHDRAWN')]],
+                summary: [['Tổng hồ sơ', rows.length], ['Chờ / đang xem xét', n('PENDING') + n('REVIEWING')], ['Đã duyệt', n('SHORTLISTED')], ['Đã nhận', n('ACCEPTED')], ['Từ chối / rút', n('REJECTED') + n('WITHDRAWN')]],
                 columns: [
                   { header: 'Ứng viên', value: a => a.student_name, width: 24 },
                   { header: 'Email', value: a => a.student_email, width: 30 },
@@ -306,7 +328,7 @@ export default function EmployerApplicantsPage({
             {[
               { id: 'ALL', label: 'Tất cả hồ sơ' },
               { id: 'PENDING', label: 'Chờ duyệt' },
-              { id: 'SHORTLISTED', label: 'Rút gọn' },
+              { id: 'SHORTLISTED', label: 'Đã duyệt' },
               { id: 'REJECTED', label: 'Từ chối' },
               { id: 'WITHDRAWN', label: 'Đã hủy / Rút đơn' },
             ].map(tab => (
@@ -373,32 +395,36 @@ export default function EmployerApplicantsPage({
                           </div>
                           <div>
                             <div style={{ fontWeight: 700, color: 'var(--color-text)' }}>
-                              {app.student_name || 'Dương Hữu Anh'}
+                              {app.student_name || 'Ứng viên'}
                             </div>
                             <div style={{ fontSize: 12, color: 'var(--color-text-secondary)' }}>
-                              {app.university || 'Đại học Văn Lang'}
+                              {app.university || 'Chưa cập nhật trường'}
                             </div>
                           </div>
                         </div>
                       </td>
 
                       <td style={{ padding: '14px 16px', fontWeight: 600 }}>
-                        {app.job_title || 'Lập trình viên ReactJS'}
+                        {app.job_title}
                       </td>
 
                       <td style={{ padding: '14px 16px' }}>
-                        <a
-                          href={resolveFileUrl(app.cv_url) || '#'}
-                          target="_blank"
-                          rel="noreferrer"
-                          style={{ color: '#594675', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4, textDecoration: 'none', whiteSpace: 'nowrap' }}
-                        >
-                          <FileText size={14} /> Xem CV
-                        </a>
+                        {resolveFileUrl(app.cv_url) ? (
+                          <a
+                            href={resolveFileUrl(app.cv_url)}
+                            target="_blank"
+                            rel="noreferrer"
+                            style={{ color: '#594675', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4, textDecoration: 'none', whiteSpace: 'nowrap' }}
+                          >
+                            <FileText size={14} /> Xem CV
+                          </a>
+                        ) : (
+                          <span style={{ color: 'var(--color-text-secondary)', fontSize: 12.5, whiteSpace: 'nowrap' }}>Chưa có CV</span>
+                        )}
                       </td>
 
                       <td style={{ padding: '14px 16px', color: 'var(--color-text-secondary)', fontSize: 12.5 }}>
-                        {app.applied_at ? new Date(app.applied_at).toLocaleDateString('vi-VN') : 'Hôm nay'}
+                        {app.applied_at ? new Date(app.applied_at).toLocaleDateString('vi-VN') : '—'}
                       </td>
 
                       <td style={{ padding: '14px 16px' }}>
@@ -437,6 +463,11 @@ export default function EmployerApplicantsPage({
                             {(STATUS_BADGE[app.status] || STATUS_BADGE.PENDING).label}
                           </span>
                         )}
+                        {app.status === 'REJECTED' && app.rejection_reason && (
+                          <div style={{ fontSize: 12.5, color: '#991B1B', marginTop: 4, maxWidth: 200, lineHeight: 1.4 }} title={app.rejection_reason}>
+                            Lý do: {app.rejection_reason}
+                          </div>
+                        )}
                       </td>
 
                       <td style={{ padding: '14px 16px', textAlign: 'right' }}>
@@ -456,7 +487,7 @@ export default function EmployerApplicantsPage({
                                   onClick={() => handleUpdateApplicationStatus(app.id, 'SHORTLISTED')}
                                   style={{ background: '#ECFDF5', border: '1px solid #A7F3D0', borderRadius: 6, padding: '5px 10px', fontSize: 12.5, fontWeight: 700, color: '#065F46', cursor: 'pointer', whiteSpace: 'nowrap' }}
                                 >
-                                  Rút gọn
+                                  Duyệt
                                 </button>
                               )}
 
@@ -555,7 +586,7 @@ export default function EmployerApplicantsPage({
 
             {/* Candidate Radio List */}
             <div style={{ maxHeight: 260, overflowY: 'auto', border: '1px solid var(--color-border)', borderRadius: 10, marginBottom: 20 }}>
-              {applications.filter(a => String(a.job_id) === String(targetJobForSelection.id)).map(candidate => {
+              {applications.filter(a => String(a.job_id) === String(targetJobForSelection.id) && ['PENDING', 'REVIEWING', 'SHORTLISTED'].includes(a.status)).map(candidate => {
                 const isSelected = String(selectedCandidateId) === String(candidate.id);
                 return (
                   <div
@@ -583,7 +614,7 @@ export default function EmployerApplicantsPage({
                           {candidate.student_name || 'Ứng viên sinh viên'}
                         </div>
                         <div style={{ fontSize: 12, color: 'var(--color-text-secondary)' }}>
-                          {candidate.university || 'Đại học Văn Lang'} • Trạng thái: {candidate.status}
+                          {candidate.university || 'Chưa cập nhật trường'} • Trạng thái: {(STATUS_BADGE[candidate.status] || { label: candidate.status }).label}
                         </div>
                       </div>
                     </div>
@@ -649,45 +680,67 @@ export default function EmployerApplicantsPage({
 
               <div>
                 <h3 style={{ fontSize: 18, fontWeight: 800, color: 'var(--color-text)', margin: '0 0 4px 0' }}>
-                  {viewingStudent.student_name || 'Nguyễn Văn Chí'}
+                  {viewingStudent.student_name || snap.full_name || 'Ứng viên'}
                 </h3>
                 <div style={{ fontSize: 13, color: 'var(--color-text-secondary)', marginBottom: 4 }}>
-                  {viewingStudent.university || 'Trường Đại học Văn Lang (VLU)'} — Ngành Công nghệ thông tin
+                  {[viewingStudent.university || snap.school, viewingStudent.major || snap.major].filter(Boolean).join(' — ') || 'Chưa cập nhật trường / ngành'}
                 </div>
                 <div style={{ fontSize: 12, color: 'var(--color-primary)', fontWeight: 600 }}>
-                  Địa điểm: TP. Hồ Chí Minh • Email: {viewingStudent.student_email || 'student@vlu.edu.vn'}
+                  {[snap.province && `Địa điểm: ${snap.province}`, (viewingStudent.student_email || snap.email) && `Email: ${viewingStudent.student_email || snap.email}`, (viewingStudent.student_phone || snap.phone) && `SĐT: ${viewingStudent.student_phone || snap.phone}`].filter(Boolean).join(' • ')}
                 </div>
               </div>
             </div>
 
-            {/* Bio */}
-            <div style={{ marginBottom: 18 }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-text)', marginBottom: 6 }}>
-                Giới thiệu bản thân
+            {/* Thư ứng tuyển */}
+            {viewingStudent.cover_letter && (
+              <div style={{ marginBottom: 18 }}>
+                <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-text)', marginBottom: 6 }}>
+                  Thư ứng tuyển
+                </div>
+                <p style={{ fontSize: 13.5, color: 'var(--color-text-secondary)', lineHeight: 1.6, margin: 0, whiteSpace: 'pre-line' }}>
+                  {viewingStudent.cover_letter}
+                </p>
               </div>
-              <p style={{ fontSize: 13.5, color: 'var(--color-text-secondary)', lineHeight: 1.6, margin: 0 }}>
-                {viewingStudent.cover_letter || 'Sinh viên năng động, có tinh thần trách nhiệm cao, có thể linh hoạt sắp xếp lịch học và lịch làm việc thực tế.'}
-              </p>
-            </div>
+            )}
+
+            {/* Bio */}
+            {snap.bio && (
+              <div style={{ marginBottom: 18 }}>
+                <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-text)', marginBottom: 6 }}>
+                  Giới thiệu bản thân
+                </div>
+                <p style={{ fontSize: 13.5, color: 'var(--color-text-secondary)', lineHeight: 1.6, margin: 0, whiteSpace: 'pre-line' }}>
+                  {snap.bio}
+                </p>
+              </div>
+            )}
 
             {/* Skills */}
-            <div style={{ marginBottom: 18 }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-text)', marginBottom: 8 }}>
-                Kỹ năng chuyên môn
+            {viewSkills.length > 0 && (
+              <div style={{ marginBottom: 18 }}>
+                <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-text)', marginBottom: 8 }}>
+                  Kỹ năng chuyên môn
+                </div>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  {viewSkills.map((sk, idx) => (
+                    <span key={idx} style={{ background: '#F1F5F9', color: '#334155', padding: '4px 10px', borderRadius: 12, fontSize: 12, fontWeight: 600 }}>
+                      {sk}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                {['Giao tiếp', 'Làm việc nhóm', 'React.js', 'Figma', 'Tin học văn phòng'].map((sk, idx) => (
-                  <span key={idx} style={{ background: '#F1F5F9', color: '#334155', padding: '4px 10px', borderRadius: 12, fontSize: 12, fontWeight: 600 }}>
-                    {sk}
-                  </span>
-                ))}
-              </div>
-            </div>
+            )}
+
+            {!viewingStudent.cover_letter && !snap.bio && viewSkills.length === 0 && (
+              <p style={{ fontSize: 13, color: 'var(--color-text-secondary)', margin: '0 0 18px 0' }}>
+                Ứng viên chưa cung cấp thêm thông tin giới thiệu hay kỹ năng.
+              </p>
+            )}
 
             {/* CV Link & Action */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 16, borderTop: '1px solid var(--color-border)' }}>
-              <a
-                href={resolveFileUrl(viewingStudent.cv_url) || '#'}
+              {resolveFileUrl(viewingStudent.cv_url) ? <a
+                href={resolveFileUrl(viewingStudent.cv_url)}
                 target="_blank"
                 rel="noreferrer"
                 style={{
@@ -705,19 +758,23 @@ export default function EmployerApplicantsPage({
                 }}
               >
                 <FileText size={15} /> Xem hồ sơ CV đầy đủ (PDF)
-              </a>
+              </a> : (
+                <span style={{ fontSize: 13, color: 'var(--color-text-secondary)' }}>Ứng viên chưa đính kèm CV</span>
+              )}
 
-              <Button
-                variant="primary"
-                onClick={() => {
-                  setViewingStudent(null);
-                  const job = jobs.find(j => j.id === viewingStudent.job_id) || jobs[0];
-                  handleOpenSelection(job);
-                }}
-                style={{ padding: '8px 16px', fontSize: 13, fontWeight: 700 }}
-              >
-                Chọn ứng viên này
-              </Button>
+              {['PENDING', 'REVIEWING', 'SHORTLISTED'].includes(viewingStudent.status) && (
+                <Button
+                  variant="primary"
+                  onClick={() => {
+                    setViewingStudent(null);
+                    const job = jobs.find(j => j.id === viewingStudent.job_id) || jobs[0];
+                    handleOpenSelection(job);
+                  }}
+                  style={{ padding: '8px 16px', fontSize: 13, fontWeight: 700 }}
+                >
+                  Chọn ứng viên này
+                </Button>
+              )}
             </div>
           </div>
         </AnimatedModal>

@@ -151,7 +151,7 @@ export default function ApplicationDetailPage({
       case 'ACCEPTED':
         return { label: 'ĐÃ TIẾP NHẬN / TRÚNG TUYỂN', bg: '#DCFCE7', color: '#166534', border: '#86EFAC', icon: CheckCircle2 };
       case 'SHORTLISTED':
-        return { label: 'DANH SÁCH RÚT GỌN', bg: '#EDE9FE', color: '#6B21A8', border: '#C4B5FD', icon: Clock };
+        return { label: 'HỒ SƠ ĐÃ ĐƯỢC DUYỆT', bg: '#EDE9FE', color: '#6B21A8', border: '#C4B5FD', icon: Clock };
       case 'REJECTED':
         return { label: 'CHƯA PHÙ HỢP', bg: '#FEE2E2', color: '#991B1B', border: '#FCA5A5', icon: XCircle };
       case 'PENDING':
@@ -349,7 +349,7 @@ export default function ApplicationDetailPage({
                       <Clock size={16} /> 2. Đang xem xét
                     </div>
                     <span style={{ fontSize: 12, color: ['ACCEPTED', 'REJECTED'].includes(application.status) ? '#15803D' : '#B45309' }}>
-                      {application.status === 'SHORTLISTED' ? 'Đã vào vòng rút gọn' : 'Nhà tuyển dụng đã nhận'}
+                      {application.status === 'SHORTLISTED' ? 'Hồ sơ đã được duyệt' : 'Nhà tuyển dụng đã nhận'}
                     </span>
                   </div>
 

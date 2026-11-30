@@ -225,8 +225,8 @@ class ApplicationService {
                 let statusBody = `Hồ sơ ứng tuyển của bạn vào "${app.job_title}" đã chuyển sang trạng thái: ${status}`;
 
                 if (status === 'SHORTLISTED') {
-                    statusTitle = 'Hồ sơ ứng tuyển được đưa vào danh sách rút gọn';
-                    statusBody = `Nhà tuyển dụng đã đưa hồ sơ của bạn vào danh sách xem xét rút gọn cho vị trí "${app.job_title}".`;
+                    statusTitle = 'Hồ sơ ứng tuyển đã được duyệt';
+                    statusBody = `Nhà tuyển dụng đã duyệt hồ sơ của bạn cho vị trí "${app.job_title}". Vui lòng chờ kết quả tuyển chọn chính thức.`;
                 } else if (status === 'REJECTED') {
                     statusTitle = 'Hồ sơ ứng tuyển đã bị từ chối';
                     statusBody = `Nhà tuyển dụng đã từ chối hồ sơ của bạn vào vị trí "${app.job_title}". Lý do: ${note || 'Không phù hợp tiêu chí đợt tuyển.'}`;

@@ -307,7 +307,7 @@ export default function EmployerDashboardPage({
             color: '#334155',
             border: '1px solid #CBD5E1'
           }}>
-            {{ REVIEWING: 'Đang xem xét', SHORTLISTED: 'Rút gọn', WITHDRAWN: 'Đã rút đơn' }[status] || status || 'Mới'}
+            {{ REVIEWING: 'Đang xem xét', SHORTLISTED: 'Đã duyệt', WITHDRAWN: 'Đã rút đơn' }[status] || status || 'Mới'}
           </span>
         );
     }

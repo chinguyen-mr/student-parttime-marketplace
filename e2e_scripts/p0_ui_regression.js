@@ -174,21 +174,21 @@ async function openTab(page, { session, tab, sel = {}, sub = {} }) {
     return 'tên sinh viên hiển thị trên trang Ứng viên';
   });
   // Ghi chú: nút "Từ chối" trong bảng này gửi thiếu lý do → backend trả 400 (lỗi có sẵn, xem
-  // docs/JOBNEST_UI_UX_REGRESSION_REPORT.md). Bước này dùng nút "Rút gọn" (SHORTLISTED).
-  await step('9', 'Employer bấm "Rút gọn" trên trang Ứng viên → đơn chuyển SHORTLISTED', async () => {
+  // docs/JOBNEST_UI_UX_REGRESSION_REPORT.md). Bước này dùng nút "Duyệt" (SHORTLISTED).
+  await step('9', 'Employer bấm "Duyệt" trên trang Ứng viên → đơn chuyển SHORTLISTED', async () => {
     const page = await newPage();
     page.on('dialog', d => d.accept());
     await openTab(page, { session: S.employer, tab: 'applicants' });
     const row = page.locator('tr', { hasText: S.student.full_name }).filter({ hasText: stamp });
     await row.first().waitFor({ timeout: 15000 });
-    await row.first().getByRole('button', { name: 'Rút gọn' }).click();
+    await row.first().getByRole('button', { name: 'Duyệt', exact: true }).click();
     for (let i = 0; i < 20; i++) {
       const r = await api('GET', `/applications/${appId}`, S.student.token);
       const st = r.data?.data?.status || r.data?.data?.application?.status;
       if (st === 'SHORTLISTED') { await page.context().close(); return 'status=SHORTLISTED'; }
       await page.waitForTimeout(500);
     }
-    throw new Error('Đơn chưa chuyển SHORTLISTED sau khi bấm Rút gọn');
+    throw new Error('Đơn chưa chuyển SHORTLISTED sau khi bấm Duyệt');
   });
   await step('10', 'Sinh viên thấy trạng thái mới trên trang chi tiết đơn', async () => {
     const page = await newPage();

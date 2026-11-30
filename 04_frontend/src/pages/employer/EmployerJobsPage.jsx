@@ -327,7 +327,7 @@ export default function EmployerJobsPage({
 
                         {/* Slots */}
                         <td style={{ padding: '16px', fontWeight: 600 }}>
-                          {job.quantity_required || job.slots || 1}
+                          {job.quantity_required || job.headcount || job.slots || 1}
                         </td>
 
                         {/* Status */}

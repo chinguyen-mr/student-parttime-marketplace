@@ -199,7 +199,7 @@ export default function EmployerCandidateSelectionPage({
             <Users size={16} /> Chỉ tiêu
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 14, fontWeight: 700 }}>
-            <div style={{ color: '#0F172A' }}>• quantity_required: <span style={{ color: '#000000', fontWeight: 800 }}>{quantityRequired}</span></div>
+            <div style={{ color: '#0F172A' }}>• Cần tuyển: <span style={{ color: '#000000', fontWeight: 800 }}>{quantityRequired}</span></div>
             <div style={{ color: '#059669' }}>• Đã chọn: {alreadySelectedCount + selectedCandidateIds.length}</div>
             <div style={{ color: remainingSlots - selectedCandidateIds.length > 0 ? '#2563EB' : '#DC2626' }}>
               • Còn lại: {Math.max(0, remainingSlots - selectedCandidateIds.length)}

@@ -545,7 +545,7 @@ export default function EmployerApplicantsPage({
               <div style={{ background: '#F8F7FB', padding: '12px 14px', borderRadius: 10, border: '1px solid var(--color-border)' }}>
                 <div style={{ fontSize: 11.5, color: 'var(--color-text-secondary)' }}>Chỉ tiêu tuyển dụng:</div>
                 <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--color-text)' }}>
-                  {targetJobForSelection.quantity_required || 1} người
+                  {targetJobForSelection.quantity_required || targetJobForSelection.headcount || 1} người
                 </div>
               </div>
 
@@ -559,7 +559,7 @@ export default function EmployerApplicantsPage({
               <div style={{ background: '#F8F7FB', padding: '12px 14px', borderRadius: 10, border: '1px solid var(--color-border)' }}>
                 <div style={{ fontSize: 11.5, color: 'var(--color-text-secondary)' }}>Còn lại (N - M):</div>
                 <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--color-primary)' }}>
-                  {Math.max(0, (targetJobForSelection.quantity_required || 1) - (selectedCandidateId ? 1 : 0))} người
+                  {Math.max(0, (targetJobForSelection.quantity_required || targetJobForSelection.headcount || 1) -(selectedCandidateId ? 1 : 0))} người
                 </div>
               </div>
             </div>

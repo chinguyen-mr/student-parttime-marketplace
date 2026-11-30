@@ -193,7 +193,7 @@ async function openTab(page, { session, tab, sel = {}, sub = {} }) {
   await step('10', 'Sinh viên thấy trạng thái mới trên trang chi tiết đơn', async () => {
     const page = await newPage();
     await openTab(page, { session: S.student, tab: 'application_detail', sel: { applicationId: appId } });
-    await page.getByText('Đã vào vòng rút gọn').first().waitFor({ timeout: 15000 });
+    await page.getByText('Hồ sơ đã được duyệt').first().waitFor({ timeout: 15000 });
     await page.context().close();
   });
 

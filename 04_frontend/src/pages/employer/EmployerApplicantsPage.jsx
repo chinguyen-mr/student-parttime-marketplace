@@ -579,7 +579,7 @@ export default function EmployerApplicantsPage({
             }}>
               <AlertTriangle size={18} color="#D97706" style={{ flexShrink: 0 }} />
               <div>
-                <strong>LƯU Ý NGHIỆP VỤ:</strong> Tuyến này sẽ kích hoạt Hợp đồng làm việc (Work Assignment). 
+                <strong>LƯU Ý NGHIỆP VỤ:</strong> Thao tác này sẽ tạo Hợp đồng làm việc.
                 Khi bạn bấm xác nhận chọn, ứng viên này sẽ được tiếp nhận và các ứng viên còn lại sẽ được cập nhật trạng thái tương ứng.
               </div>
             </div>

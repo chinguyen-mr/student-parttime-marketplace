@@ -385,7 +385,7 @@ export default function HomePage({
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 700, color: '#374151', marginBottom: 6 }}>
                 <Calendar size={14} color="#6B7280" />
-                <span>Lịch rảnh sinh viên (SV Nguyễn Văn Chí)</span>
+                <span>Lịch rảnh của sinh viên (ví dụ)</span>
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
                 <span style={{ background: '#5B21B6', color: '#ffffff', fontSize: 12, fontWeight: 700, padding: '3px 10px', borderRadius: 6 }}>

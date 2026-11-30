@@ -99,7 +99,7 @@ export default function EmployerReviewStudentPage({
             Đánh giá & Nhận xét Sinh viên sau hoàn thành
           </h1>
           <p style={{ margin: '4px 0 0 0', fontSize: 13.5, color: 'var(--color-text-secondary)' }}>
-            Chỉ áp dụng cho các Work Assignment đã chuyển sang trạng thái COMPLETED và chưa được đánh giá.
+            Chỉ áp dụng cho các hợp đồng đã hoàn thành và chưa được đánh giá.
           </p>
         </div>
 
@@ -141,7 +141,7 @@ export default function EmployerReviewStudentPage({
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: 13.5 }}>
             <thead>
               <tr style={{ background: '#F8FAFC', borderBottom: '1px solid var(--color-border-hover)' }}>
-                <th style={{ padding: '12px 14px', fontWeight: 800 }}>Student</th>
+                <th style={{ padding: '12px 14px', fontWeight: 800 }}>Sinh viên</th>
                 <th style={{ padding: '12px 14px', fontWeight: 800 }}>Công việc</th>
                 <th style={{ padding: '12px 14px', fontWeight: 800, textAlign: 'right' }}>Chọn đánh giá</th>
               </tr>

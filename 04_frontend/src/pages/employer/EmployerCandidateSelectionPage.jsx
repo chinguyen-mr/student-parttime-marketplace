@@ -43,7 +43,7 @@ export default function EmployerCandidateSelectionPage({
               id: a.id,
               student_id: a.student_id,
               student_name: a.student_name || `Ứng viên #${a.student_id}`,
-              source: 'Application (Part-time)',
+              source: 'Đơn ứng tuyển',
               status: a.status,
               type: 'APPLICATION'
             }));
@@ -102,7 +102,7 @@ export default function EmployerCandidateSelectionPage({
 
       const data = await res.json();
       if (data.success) {
-        if (showToast) showToast(`Tuyển chọn thành công! Đã khởi tạo Work Assignment cho ${selectedCandidateIds.length} sinh viên.`, 'success');
+        if (showToast) showToast(`Tuyển chọn thành công! Đã tạo hợp đồng làm việc cho ${selectedCandidateIds.length} sinh viên.`, 'success');
         if (onNavigateAssignments) onNavigateAssignments();
       } else {
         if (showToast) showToast(data.message || 'Lỗi tuyển chọn ứng viên', 'error');
@@ -177,7 +177,7 @@ export default function EmployerCandidateSelectionPage({
           boxShadow: 'var(--shadow-sm)'
         }}>
           <div style={{ fontSize: 14, fontWeight: 800, color: '#000000', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
-            <Briefcase size={16} /> Job
+            <Briefcase size={16} /> Tin tuyển dụng
           </div>
           <div style={{ fontSize: 16, fontWeight: 800, color: '#0F172A', marginBottom: 6 }}>
             • {activeJob.title}
@@ -232,7 +232,7 @@ export default function EmployerCandidateSelectionPage({
             <thead>
               <tr style={{ background: '#F8FAFC', borderBottom: '1px solid var(--color-border-hover)' }}>
                 <th style={{ padding: '12px 14px', width: 80, fontWeight: 800 }}>Chọn</th>
-                <th style={{ padding: '12px 14px', fontWeight: 800 }}>Student</th>
+                <th style={{ padding: '12px 14px', fontWeight: 800 }}>Sinh viên</th>
                 <th style={{ padding: '12px 14px', fontWeight: 800 }}>Nguồn</th>
                 <th style={{ padding: '12px 14px', fontWeight: 800 }}>Trạng thái</th>
               </tr>
@@ -306,7 +306,7 @@ export default function EmployerCandidateSelectionPage({
           gap: 16
         }}>
           <div style={{ fontSize: 13.5, color: '#334155', fontWeight: 600 }}>
-            • Mỗi Student được chọn → 1 Work Assignment riêng
+            • Mỗi sinh viên được chọn sẽ có 1 hợp đồng làm việc riêng
           </div>
 
           <div style={{ display: 'flex', gap: 12 }}>

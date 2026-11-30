@@ -47,7 +47,7 @@ class AssignmentService {
     async getEmployerAssignments(employerId) {
         const res = await db.query(
             `SELECT wa.*, 
-                    j.title AS job_title, j.category, j.work_type, j.location,
+                    j.title AS job_title, j.category, j.work_type, j.location, j.salary, j.salary_type,
                     stu.full_name AS student_name, stu.email AS student_email, stu.phone AS student_phone,
                     pr.school AS university, pr.major, pr.avatar_url AS student_avatar,
                     app.cover_letter,

@@ -155,7 +155,7 @@ export default function JobCard({
       className="jn-job-card jn-tilt jn-spotlight"
     >
       {/* Đầu thẻ: logo, tên việc, doanh nghiệp, thời gian đăng, nút lưu */}
-      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, marginBottom: 12 }}>
+      <div className="jn-jc-head" style={{ display: 'flex', alignItems: 'flex-start', gap: 12, marginBottom: 12 }}>
         <div
           onClick={(e) => {
             if (onViewCompany) {
@@ -163,6 +163,7 @@ export default function JobCard({
               onViewCompany(job);
             }
           }}
+          className="jn-jc-logo"
           style={{ cursor: onViewCompany ? 'pointer' : 'default', flexShrink: 0 }}
           title={onViewCompany ? `Xem trang công khai của ${companyDisplayName}` : companyDisplayName}
         >
@@ -171,6 +172,7 @@ export default function JobCard({
 
         <div style={{ flex: 1, minWidth: 0 }}>
           <h3
+            className="jn-jc-title"
             style={{
               fontSize: 15.5, fontWeight: 800, color: 'var(--color-text)', margin: '0 0 4px 0', lineHeight: 1.35,
               display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden'
@@ -179,7 +181,7 @@ export default function JobCard({
           >
             {job.title}
           </h3>
-          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', columnGap: 5, rowGap: 2, minWidth: 0 }}>
+          <div className="jn-jc-company" style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', columnGap: 5, rowGap: 2, minWidth: 0 }}>
             <span
               onClick={(e) => {
                 if (onViewCompany) {
@@ -203,7 +205,7 @@ export default function JobCard({
             )}
           </div>
           {posted && (
-            <div style={{ fontSize: 12, color: 'var(--color-text-secondary, #475569)', marginTop: 3 }}>{posted}</div>
+            <div className="jn-jc-posted" style={{ fontSize: 12, color: 'var(--color-text-secondary, #475569)', marginTop: 3 }}>{posted}</div>
           )}
         </div>
 
@@ -215,6 +217,7 @@ export default function JobCard({
           }}
           aria-label={isSaved ? 'Bỏ lưu việc làm' : 'Lưu việc làm'}
           aria-pressed={Boolean(isSaved)}
+          className="jn-jc-save"
           style={{
             background: isSaved ? 'var(--color-danger-bg)' : 'var(--color-background)',
             border: isSaved ? '1px solid var(--color-danger-border)' : '1px solid var(--color-border)',
@@ -231,6 +234,7 @@ export default function JobCard({
         {/* AI Schedule Matching Score Banner & Explainable Reasons (P0-03 & P0-05) */}
         {job.matching_score !== undefined && job.matching_score !== null && (
           <div
+            className="jn-jc-match"
             style={{
               background: job.matching_score >= 85 ? 'rgba(34, 197, 94, 0.08)' : job.matching_score >= 60 ? 'rgba(117, 101, 168, 0.08)' : 'rgba(234, 88, 12, 0.08)',
               border: `1px solid ${job.matching_score >= 85 ? '#86efac' : job.matching_score >= 60 ? '#c4b5fd' : '#fed7aa'}`,
@@ -268,7 +272,7 @@ export default function JobCard({
               </span>
             </div>
             {Array.isArray(job.match_reasons) && job.match_reasons.length > 0 && (
-              <div style={{ marginTop: 6, display: 'flex', flexDirection: 'column', gap: 3 }}>
+              <div className="jn-jc-reasons" style={{ marginTop: 6, display: 'flex', flexDirection: 'column', gap: 3 }}>
                 {job.match_reasons.slice(0, 2).map((reason, idx) => (
                   <div
                     key={idx}
@@ -291,15 +295,15 @@ export default function JobCard({
         )}
 
       {/* Mức lương */}
-      <div style={{ marginBottom: 12 }}>
-        <div style={{ fontSize: 17, fontWeight: 800, color: salaryNum ? 'var(--color-primary)' : 'var(--color-text)', letterSpacing: '-0.01em' }}>
+      <div className="jn-jc-salary-box" style={{ marginBottom: 12 }}>
+        <div className="jn-jc-salary" style={{ fontSize: 17, fontWeight: 800, color: salaryNum ? 'var(--color-primary)' : 'var(--color-text)', letterSpacing: '-0.01em' }}>
           {formatSalary(job)}
         </div>
         <div className="jn-jc-caption" style={{ fontSize: 12, color: 'var(--color-text-secondary, #64748B)', marginTop: 2 }}>{salaryCaption(job)}</div>
       </div>
 
       {/* Thông tin chính: địa điểm, hình thức, kinh nghiệm, cấp bậc */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, paddingTop: 12, borderTop: '1px solid var(--color-border)', marginBottom: 12 }}>
+      <div className="jn-jc-tags" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, paddingTop: 12, borderTop: '1px solid var(--color-border)', marginBottom: 12 }}>
         <span style={tagStyle} title={job.location || ''}>
           <MapPin size={12} color="var(--color-text-secondary, #4B5563)" style={{ flexShrink: 0 }} />
           <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{locationShort}</span>
@@ -307,14 +311,14 @@ export default function JobCard({
         <span style={{ ...tagStyle, color: 'var(--color-primary-dark, #5B21B6)', background: 'var(--color-primary-light, #EDE9FE)', fontWeight: 700 }}>
           {workTypeLabel(job)}
         </span>
-        {experienceLabel && <span style={tagStyle} title="Yêu cầu kinh nghiệm">{experienceLabel}</span>}
-        {levelLabel && <span style={tagStyle} title="Cấp bậc">{levelLabel}</span>}
+        {experienceLabel && <span className="jn-jc-tag-extra" style={tagStyle} title="Yêu cầu kinh nghiệm">{experienceLabel}</span>}
+        {levelLabel && <span className="jn-jc-tag-extra" style={tagStyle} title="Cấp bậc">{levelLabel}</span>}
       </div>
 
       {/* Hạn nộp & số lượng tuyển — đẩy xuống đáy để các thẻ trong lưới thẳng hàng */}
       <div style={{ marginTop: 'auto' }}>
         {(deadline || job.headcount) && (
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, fontSize: 12.5, marginBottom: 12, flexWrap: 'wrap' }}>
+          <div className="jn-jc-foot" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, fontSize: 12.5, marginBottom: 12, flexWrap: 'wrap' }}>
             {deadline ? (
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: deadline.color, fontWeight: 600 }}>
                 <CalendarClock size={13} /> {deadline.text}

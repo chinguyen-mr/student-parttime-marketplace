@@ -3,9 +3,9 @@ import { Calendar, Save, RotateCcw, Check } from 'lucide-react';
 import { DAY_SHORT, WEEK_ORDER } from '../../utils/jobDisplay';
 
 export const SHIFTS = [
-  { key: 'morning', label: 'Sáng', icon: '🌅', start: '07:30', end: '11:30' },
-  { key: 'afternoon', label: 'Chiều', icon: '☀️', start: '13:00', end: '17:00' },
-  { key: 'evening', label: 'Tối', icon: '🌙', start: '18:00', end: '22:00' },
+  { key: 'morning', label: 'Sáng', start: '07:30', end: '11:30' },
+  { key: 'afternoon', label: 'Chiều', start: '13:00', end: '17:00' },
+  { key: 'evening', label: 'Tối', start: '18:00', end: '22:00' },
 ];
 
 // Cột Thứ 2 → Chủ nhật; giá trị day_of_week theo quy ước backend (1 = CN, 2 = T2 …)
@@ -122,7 +122,7 @@ export default function AvailabilityEditor({ slots, savedSlots, onChange, onSave
                 <th style={{ textAlign: 'left', padding: '10px 14px' }}>
                   <button type="button" onClick={() => toggleShift(shift)} title="Chọn/bỏ ca này cả tuần"
                     style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, textAlign: 'left' }}>
-                    <div style={{ fontSize: 13.5, fontWeight: 800, color: 'var(--color-text)' }}>{shift.icon} {shift.label}</div>
+                    <div style={{ fontSize: 13.5, fontWeight: 800, color: 'var(--color-text)' }}>{shift.label}</div>
                     <div style={{ fontSize: 11.5, color: '#64748B', fontWeight: 600 }}>{shift.start} – {shift.end}</div>
                   </button>
                 </th>

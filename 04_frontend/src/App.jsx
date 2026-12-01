@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
-  Search, Eye, MapPin, DollarSign, Bell, ArrowLeft, ArrowRight, Briefcase, Filter, Sparkles,
+  Search, Eye, MapPin, DollarSign, Bell, ArrowLeft, ArrowRight, Briefcase, Filter, CalendarCheck,
   Menu, X, Home, Info, Building2, Plus, LayoutDashboard
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -631,7 +631,7 @@ export default function App() {
       if (!res.ok || !data.success) throw new Error(data.message || 'Không lưu được việc làm');
       const saved = Boolean(data.data?.saved);
       setSavedJobIds(prev => (saved ? [...new Set([...prev, jobItem.id])] : prev.filter(id => id !== jobItem.id)));
-      showToast(saved ? `Đã lưu tin "${jobItem.title}" vào mục yêu thích ❤️` : `Đã bỏ lưu việc "${jobItem.title}"`);
+      showToast(saved ? `Đã lưu tin "${jobItem.title}" vào mục yêu thích` : `Đã bỏ lưu việc "${jobItem.title}"`);
     } catch (err) {
       showToast(formatApiError(err, 'Không lưu được việc làm'), 'error');
     }
@@ -1474,7 +1474,7 @@ export default function App() {
                 onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(117, 101, 168, 0.08)'}
                 title="Khám phá cơ chế gợi ý việc làm theo thời gian rảnh"
               >
-                <Sparkles size={14} color="#7565A8" />
+                <CalendarCheck size={14} color="#7565A8" />
                 <span>Việc làm theo lịch rảnh</span>
               </button>
 
@@ -1869,7 +1869,7 @@ export default function App() {
             : [
               { key: 'home', label: 'Trang chủ', icon: Home, active: activeTab === 'home', onClick: go(() => setActiveTab('home')) },
               { key: 'jobs', label: 'Tìm việc làm', icon: Briefcase, active: activeTab === 'jobs', onClick: go(() => setActiveTab('jobs')) },
-              { key: 'schedule', label: 'Việc làm theo lịch rảnh', icon: Sparkles,
+              { key: 'schedule', label: 'Việc làm theo lịch rảnh', icon: CalendarCheck,
                 onClick: go(() => (currentUser?.role === 'STUDENT' ? openStudentTab('availability') : navigateToSection('schedule-matching'))) },
               { key: 'about', label: 'Giới thiệu', icon: Info, active: activeTab === 'about', onClick: go(() => handleNavigateAbout('about')) },
               ...(currentUser?.role !== 'EMPLOYER' && currentUser?.role !== 'ADMIN'
@@ -2063,7 +2063,7 @@ export default function App() {
                         marginBottom: 10,
                         border: '1px solid var(--color-secondary)'
                       }}>
-                        ✨ JobNest • Việc làm Part-time & Full-time Tin cậy
+                        JobNest • Việc làm Part-time & Full-time Tin cậy
                       </span>
                       <h2 className="jn-search-hero-title" style={{ fontSize: 24, fontWeight: 800, color: '#ffffff', margin: '0 0 6px 0', letterSpacing: '-0.3px' }}>
                         TÌM KIẾM VIỆC LÀM PART-TIME & FULL-TIME
@@ -2311,7 +2311,6 @@ export default function App() {
                         transition: 'all 0.15s ease'
                       }}
                     >
-                      <span>❤️</span>
                       <span>Việc làm đã lưu</span>
                       <span style={{
                         background: showSavedOnly ? 'rgba(255,255,255,0.2)' : 'var(--color-accent-bg)',
@@ -2838,7 +2837,7 @@ export default function App() {
               <div>• <strong>Vai trò:</strong> {registeredUser?.role === 'EMPLOYER' ? 'Nhà tuyển dụng' : 'Sinh viên tìm việc'}</div>
               <div>• <strong>Email:</strong> {registeredUser?.email || currentUser?.email}</div>
               <div style={{ marginTop: 8, fontSize: 12, color: '#64748B', borderTop: '1px solid #E2E8F0', paddingTop: 6 }}>
-                💡 <strong>Bước tiếp theo:</strong> {registeredUser?.role === 'EMPLOYER' ? 'Đăng tin tuyển dụng và tìm kiếm ứng viên tiềm năng!' : 'Hoàn thiện hồ sơ & tải CV để sẵn sàng nộp đơn ứng tuyển!'}
+                <strong>Bước tiếp theo:</strong> {registeredUser?.role === 'EMPLOYER' ? 'Đăng tin tuyển dụng và tìm kiếm ứng viên tiềm năng!' : 'Hoàn thiện hồ sơ & tải CV để sẵn sàng nộp đơn ứng tuyển!'}
               </div>
             </div>
 

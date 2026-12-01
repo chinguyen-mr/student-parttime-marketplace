@@ -519,7 +519,7 @@ export default function MyAssignmentsPage({ currentUser, showToast, onOpenReview
                     <div style={{ display: 'flex', gap: 14 }}>
                       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                         <div style={{ width: 24, height: 24, borderRadius: '50%', background: '#E1EFFE', color: '#1E429F', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 800 }}>
-                          ▶
+                          2
                         </div>
                         {progressList.length > 0 && (
                           <div style={{ width: 2, flex: 1, background: '#E2E8F0', marginTop: 4 }}></div>

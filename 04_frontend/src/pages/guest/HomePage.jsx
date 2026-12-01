@@ -15,7 +15,7 @@ function summarizeSlots(slots) {
 }
 import {
   Briefcase,
-  Sparkles,
+  CalendarCheck,
   DollarSign,
   Clock,
   Calendar,
@@ -198,7 +198,6 @@ export default function HomePage({
               fontWeight: 700,
               marginBottom: 16
             }}>
-              <span style={{ color: '#F4B99D' }}>✨</span>
               <span>JOBNEST • KẾT NỐI THEO THỜI GIAN BIỂU SINH VIÊN</span>
             </div>
 
@@ -314,7 +313,7 @@ export default function HomePage({
                   e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.4)';
                 }}
               >
-                <Sparkles size={16} color="#F4B99D" />
+                <CalendarCheck size={16} color="#F4B99D" />
                 <span>Tìm việc theo lịch rảnh</span>
               </button>
 
@@ -428,7 +427,7 @@ export default function HomePage({
 
             {/* Why Matched explanation */}
             <div style={{ fontSize: 12, color: '#4B5563', lineHeight: 1.5 }}>
-              💡 <strong>Lý do đề xuất:</strong> Trùng ca rảnh buổi sáng, địa điểm cách trường ĐH Văn Lang dưới 3km, không trùng ca học buổi chiều.
+              <strong>Lý do đề xuất:</strong> Trùng ca rảnh buổi sáng, địa điểm cách trường ĐH Văn Lang dưới 3km, không trùng ca học buổi chiều.
             </div>
           </div>
           </div>
@@ -466,7 +465,7 @@ export default function HomePage({
             fontWeight: 800,
             marginBottom: 10
           }}>
-            <Sparkles size={14} />
+            <CalendarCheck size={14} />
             ĐẶC SẢN CỦA JOBNEST
           </div>
           <h2 style={{ fontSize: 'clamp(22px, 2.8vw, 32px)', fontWeight: 800, color: 'var(--color-text)', margin: '0 0 10px 0' }}>
@@ -585,7 +584,6 @@ export default function HomePage({
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, marginBottom: 14, flexWrap: 'wrap' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ fontSize: 18 }}>🎯</span>
                 <div style={{ fontSize: 15, fontWeight: 800, color: '#4C1D95' }}>
                   {personalMatches ? 'JOBNEST đề xuất cho bạn' : 'Ví dụ: JOBNEST gợi ý việc làm theo lịch rảnh của từng sinh viên'}
                 </div>
@@ -798,8 +796,8 @@ export default function HomePage({
             flexWrap: 'wrap'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#5B21B6', fontWeight: 600 }}>
-              <Sparkles size={16} />
-              <span>Bạn đang xem danh sách việc làm mở công khai. Đăng nhập và cài đặt lịch rảnh để nhận điểm tương thích riêng từ AI Matching!</span>
+              <CalendarCheck size={16} />
+              <span>Bạn đang xem danh sách việc làm mở công khai. Đăng nhập và cài đặt lịch rảnh để nhận điểm phù hợp với lịch rảnh của riêng bạn.</span>
             </div>
             {onOpenAuth && (
               <button
@@ -1094,7 +1092,7 @@ export default function HomePage({
           {[
             { step: '01', title: 'Khám phá việc làm', desc: 'Tìm việc theo ngành nghề, khu vực và mức lương mong muốn.' },
             { step: '02', title: 'Cập nhật lịch rảnh', desc: 'Chọn các buổi sáng/chiều/tối bạn có thể đi làm trong tuần.' },
-            { step: '03', title: 'Nhận gợi ý AI', desc: 'Hệ thống đối chiếu và gợi ý công việc khớp lịch học nhất.' },
+            { step: '03', title: 'Nhận gợi ý việc làm', desc: 'Hệ thống đối chiếu và gợi ý công việc khớp lịch học nhất.' },
             { step: '04', title: 'Ứng tuyển 1 chạm', desc: 'Gửi hồ sơ nhanh chóng và theo dõi phản hồi trực tuyến.' },
             { step: '05', title: 'Đi làm & Đánh giá', desc: 'Bắt đầu công việc, nhận thù lao an toàn và tích lũy uy tín.' }
           ].map((s, idx) => (

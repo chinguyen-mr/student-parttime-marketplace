@@ -91,7 +91,7 @@ export default function NotificationsPage({ currentUser, showToast, onSelectNoti
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14 }}>
           <div>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(255,255,255,0.15)', padding: '3px 10px', borderRadius: 6, fontSize: 12.5, fontWeight: 700, marginBottom: 8 }}>
-              🔔 TRUNG TÂM THÔNG BÁO HỆ THỐNG
+              TRUNG TÂM THÔNG BÁO HỆ THỐNG
             </div>
             <h2 style={{ fontSize: 24, fontWeight: 800, margin: '0 0 6px 0', letterSpacing: '-0.3px' }}>
               TẤT CẢ THÔNG BÁO ({notifications.length})

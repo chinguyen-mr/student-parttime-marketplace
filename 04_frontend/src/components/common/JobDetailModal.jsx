@@ -135,7 +135,7 @@ export default function JobDetailModal({
                 onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#ffffff'}
                 title="Chỉnh sửa thông tin bài đăng tuyển dụng"
               >
-                ✏️ Chỉnh sửa thông tin
+                Chỉnh sửa thông tin
               </button>
             )}
 
@@ -199,7 +199,7 @@ export default function JobDetailModal({
               </h2>
 
               <p style={{ fontSize: 13.5, color: '#594675', fontWeight: 600, margin: '0 0 8px 0' }}>
-                🏢 {companyDisplayName}
+                {companyDisplayName}
               </p>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, fontSize: 12.5, color: '#475569' }}>
@@ -237,7 +237,6 @@ export default function JobDetailModal({
                 alignItems: 'center',
                 gap: 8,
               }}>
-                <span style={{ fontSize: 16 }}>✏️</span>
                 <span><strong>Chỉnh sửa thông tin tin tuyển dụng</strong> — Thay đổi bên dưới sẽ được cập nhật trực tiếp vào hệ thống.</span>
               </div>
 
@@ -455,11 +454,11 @@ export default function JobDetailModal({
               {/* 4. Địa điểm và Thời gian làm việc */}
               <div style={{ marginBottom: 22, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
                 <div style={{ background: '#f8fafc', padding: 12, borderRadius: 8, border: '1px solid #e2e8f0' }}>
-                  <div style={{ fontSize: 12, color: '#64748b', fontWeight: 600, marginBottom: 4 }}>📍 Địa điểm làm việc</div>
+                  <div style={{ fontSize: 12, color: '#64748b', fontWeight: 600, marginBottom: 4 }}>Địa điểm làm việc</div>
                   <div style={{ fontSize: 13.5, fontWeight: 700, color: '#0f172a' }}>{formData.location || job.location || 'Theo thỏa thuận'}</div>
                 </div>
                 <div style={{ background: '#f8fafc', padding: 12, borderRadius: 8, border: '1px solid #e2e8f0' }}>
-                  <div style={{ fontSize: 12, color: '#64748b', fontWeight: 600, marginBottom: 4 }}>⏰ Thời gian làm việc</div>
+                  <div style={{ fontSize: 12, color: '#64748b', fontWeight: 600, marginBottom: 4 }}>Thời gian làm việc</div>
                   <div style={{ fontSize: 13.5, fontWeight: 700, color: '#0f172a' }}>{formData.work_days || 'Thứ 2 - Thứ 6'} ({formData.work_shift || '08:00 - 12:00'})</div>
                 </div>
               </div>
@@ -476,7 +475,7 @@ export default function JobDetailModal({
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
                     <h4 style={{ fontSize: 14.5, fontWeight: 800, color: '#30283A', margin: 0, display: 'flex', alignItems: 'center', gap: 6 }}>
-                      🏢 Quản lý tin tuyển dụng này
+                      Quản lý tin tuyển dụng này
                     </h4>
                     <span style={{ fontSize: 12, color: '#6d28d9', fontWeight: 700, background: '#f5f3ff', padding: '3px 10px', borderRadius: 999, border: '1px solid #ede9fe' }}>
                       {applicantCount} ứng viên đã nộp
@@ -510,7 +509,7 @@ export default function JobDetailModal({
                       }}
                       style={{ padding: '8px 18px', fontSize: 13, gap: 6 }}
                     >
-                      👥 Quản lý danh sách ứng viên ({applicantCount})
+                      Quản lý danh sách ứng viên ({applicantCount})
                     </Button>
 
                     <Button
@@ -518,7 +517,7 @@ export default function JobDetailModal({
                       onClick={() => setIsEditing(true)}
                       style={{ padding: '8px 16px', fontSize: 13, gap: 6 }}
                     >
-                      ✏️ Chỉnh sửa thông tin tin đăng
+                      Chỉnh sửa thông tin tin đăng
                     </Button>
                   </div>
                 </div>
@@ -601,7 +600,7 @@ export default function JobDetailModal({
                     </div>
                   ) : (
                     <div style={{ padding: '12px 14px', background: '#fef3c7', borderRadius: 8, color: '#92400e', fontSize: 13 }}>
-                      ℹ️ Bạn cần đăng nhập tài khoản Sinh viên để nộp hồ sơ ứng tuyển vào công việc này.
+                      Bạn cần đăng nhập tài khoản Sinh viên để nộp hồ sơ ứng tuyển vào công việc này.
                     </div>
                   )}
                 </div>
@@ -635,7 +634,7 @@ export default function JobDetailModal({
                 onClick={handleSaveEdit} 
                 style={{ padding: '8px 22px', fontSize: 13, gap: 6 }}
               >
-                💾 Lưu thay đổi thông tin
+                Lưu thay đổi thông tin
               </Button>
             </>
           ) : (

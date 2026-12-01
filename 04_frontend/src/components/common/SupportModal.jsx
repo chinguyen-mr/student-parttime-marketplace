@@ -251,11 +251,11 @@ export default function SupportModal({
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
                   options={[
-                    { value: 'STUDENT_INQUIRY', label: '🎓 Hướng dẫn tìm việc & Ứng tuyển cho sinh viên' },
-                    { value: 'EMPLOYER_INQUIRY', label: '🏢 Tư vấn đăng tin tuyển dụng & Tìm kiếm ứng viên' },
-                    { value: 'DISPUTE_COMPLAINT', label: '⚠️ Khiếu nại thù lao hoặc hợp đồng làm việc' },
-                    { value: 'TECHNICAL_HELP', label: '💻 Lỗi kỹ thuật tài khoản hoặc đăng nhập' },
-                    { value: 'OTHER', label: '❓ Câu hỏi khác' },
+                    { value: 'STUDENT_INQUIRY', label: 'Hướng dẫn tìm việc & Ứng tuyển cho sinh viên' },
+                    { value: 'EMPLOYER_INQUIRY', label: 'Tư vấn đăng tin tuyển dụng & Tìm kiếm ứng viên' },
+                    { value: 'DISPUTE_COMPLAINT', label: 'Khiếu nại thù lao hoặc hợp đồng làm việc' },
+                    { value: 'TECHNICAL_HELP', label: 'Lỗi kỹ thuật tài khoản hoặc đăng nhập' },
+                    { value: 'OTHER', label: 'Câu hỏi khác' },
                   ]}
                 />
               </div>

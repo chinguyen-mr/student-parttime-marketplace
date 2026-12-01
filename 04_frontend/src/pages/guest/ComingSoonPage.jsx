@@ -270,7 +270,7 @@ export default function ComingSoonPage({
               lineHeight: 1.4,
             }}
           >
-            ✨ {title}
+            {title}
           </div>
 
           {/* Friendly Vietnamese Explanation */}

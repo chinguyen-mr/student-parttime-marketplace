@@ -19,7 +19,7 @@ import {
   Download,
   Eye,
   AlertTriangle,
-  Sparkles,
+  CalendarCheck,
   Settings
 } from 'lucide-react';
 import { Button, AnimatedModal } from '../../components/ui';
@@ -553,7 +553,7 @@ export default function StudentDashboardPage({
 
   const menuItems = [
     { id: 'dashboard', label: 'Tổng quan', icon: Briefcase, count: null },
-    { id: 'availability', label: 'Lịch rảnh & Gợi ý AI', icon: Calendar, count: null },
+    { id: 'availability', label: 'Lịch rảnh & Gợi ý việc làm', icon: Calendar, count: null },
     { id: 'profile', label: 'Hồ sơ xin việc', icon: User, count: null },
     { id: 'cv', label: 'Quản lý CV', icon: GraduationCap, count: null },
     { id: 'saved_jobs', label: 'Việc làm đã lưu', icon: Bookmark, count: savedJobIds.length },
@@ -971,7 +971,7 @@ export default function StudentDashboardPage({
                             fontSize: 12,
                             fontWeight: 800
                           }}>
-                            <Sparkles size={14} /> AI MATCHING
+                            <CalendarCheck size={14} /> KHỚP LỊCH RẢNH
                           </span>
                           <h3 style={{ fontSize: 18, fontWeight: 800, color: 'var(--color-text)', margin: 0 }}>
                             Việc làm tương thích với lịch rảnh của bạn
@@ -1019,13 +1019,12 @@ export default function StudentDashboardPage({
                         flexWrap: 'wrap'
                       }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                          <span style={{ fontSize: 22 }}>💡</span>
                           <div>
                             <div style={{ fontSize: 13.5, fontWeight: 700, color: '#92400E' }}>
                               Bạn chưa cấu hình thời gian rảnh trong tuần!
                             </div>
                             <div style={{ fontSize: 12, color: '#B45309' }}>
-                              Hãy cập nhật các buổi bạn có thể làm việc để nhận danh sách việc làm được AI tối ưu hóa độ khớp 100%.
+                              Hãy cập nhật các buổi bạn có thể làm việc để nhận danh sách việc làm được sắp xếp theo mức độ khớp với lịch rảnh.
                             </div>
                           </div>
                         </div>
@@ -1103,7 +1102,7 @@ export default function StudentDashboardPage({
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
                   <div>
                     <h3 style={{ fontSize: 17, fontWeight: 800, color: 'var(--color-text)', margin: 0, display: 'flex', alignItems: 'center', gap: 6 }}>
-                      <Sparkles size={18} color="#7565A8" />
+                      <CalendarCheck size={18} color="#7565A8" />
                       {previewJobs
                         ? `Xem trước: việc phù hợp với lịch đang chọn (${previewJobs.length})`
                         : `Việc làm phù hợp với lịch rảnh của bạn (${recommendedJobs.length})`}
@@ -1310,21 +1309,21 @@ export default function StudentDashboardPage({
 
                           <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 13, color: 'var(--color-text-secondary)' }}>
                             <span style={{ fontWeight: 600, color: 'var(--color-primary)' }}>
-                              🏢 {app.employer_name || 'Doanh nghiệp'}
+                              {app.employer_name || 'Doanh nghiệp'}
                             </span>
                             <span>•</span>
-                            <span>📍 {app.location || 'TP. Hồ Chí Minh'}</span>
+                            <span>{app.location || 'TP. Hồ Chí Minh'}</span>
                           </div>
 
                           {app.note && (
                             <div style={{ fontSize: 13, color: '#475569', marginTop: 8, background: '#F8F7FB', padding: '6px 10px', borderRadius: 6, border: '1px solid #EAE7F0', maxWidth: '65ch' }}>
-                              💬 Ghi chú từ NTD: {app.note}
+                              Ghi chú từ NTD: {app.note}
                             </div>
                           )}
 
                           {app.status === 'WITHDRAWN' && (
                             <div style={{ fontSize: 13, color: '#991B1B', marginTop: 8, background: '#FEF2F2', padding: '6px 10px', borderRadius: 6, border: '1px solid #FECACA', maxWidth: '65ch' }}>
-                              ⚠️ Bạn đã hủy đơn này{app.withdraw_reason ? `: "${app.withdraw_reason}"` : ''}
+                              Bạn đã hủy đơn này{app.withdraw_reason ? `: "${app.withdraw_reason}"` : ''}
                             </div>
                           )}
                         </div>
@@ -1617,7 +1616,7 @@ export default function StudentDashboardPage({
 
               {/* CV Tips & Guidance */}
               <div style={{ background: '#F8FAFC', borderRadius: 12, padding: '16px 18px', border: '1px solid #E2E8F0', fontSize: 13, color: '#475569', lineHeight: 1.6 }}>
-                <strong>💡 Mẹo từ JobNest:</strong> Đảm bảo CV của bạn ghi rõ các kỹ năng chuyên môn, kinh nghiệm thực tế hoặc dự án đồ án ở trường để <strong>hồ sơ của bạn nổi bật hơn</strong> trong mắt các doanh nghiệp đối tác.
+                <strong>Mẹo từ JobNest:</strong> Đảm bảo CV của bạn ghi rõ các kỹ năng chuyên môn, kinh nghiệm thực tế hoặc dự án đồ án ở trường để <strong>hồ sơ của bạn nổi bật hơn</strong> trong mắt các doanh nghiệp đối tác.
               </div>
             </div>
           )}
@@ -1789,7 +1788,7 @@ export default function StudentDashboardPage({
                   </div>
                   {selectedReviewAssignment && reviewedAssignmentIds.includes(selectedReviewAssignment.id) && (
                     <span style={{ background: '#FEF3C7', color: '#78350F', padding: '4px 10px', borderRadius: 6, fontSize: 12.5, fontWeight: 700 }}>
-                      ⚠️ Bạn đã gửi đánh giá cho công việc này
+                      Bạn đã gửi đánh giá cho công việc này
                     </span>
                   )}
                 </div>
@@ -1797,7 +1796,7 @@ export default function StudentDashboardPage({
                 {/* Field 1: Số sao (thang điểm 1-5 ⭐) */}
                 <div style={{ marginBottom: 18 }}>
                   <div style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--color-text)', marginBottom: 8 }}>
-                    Số sao (thang điểm 1-5 ⭐)
+                    Số sao (thang điểm 1-5)
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                     {[1, 2, 3, 4, 5].map((star) => (
@@ -1868,7 +1867,7 @@ export default function StudentDashboardPage({
                     fontSize: 12.5,
                     marginBottom: 16
                   }}>
-                    ⚠️ {reviewConflictError}
+                    {reviewConflictError}
                   </div>
                 )}
 
@@ -2090,7 +2089,7 @@ export default function StudentDashboardPage({
                     style={{ width: '100%', padding: '10px 12px', borderRadius: 8, border: '1.5px solid var(--color-border)', fontSize: 13.5, resize: 'vertical' }}
                   />
                   <div style={{ fontSize: 12, color: '#64748B', marginTop: 4 }}>
-                    ℹ️ Lý do này sẽ được gửi trực tiếp vào hòm thư thông báo của Nhà tuyển dụng.
+                    Lý do này sẽ được gửi trực tiếp vào hòm thư thông báo của Nhà tuyển dụng.
                   </div>
                 </div>
 

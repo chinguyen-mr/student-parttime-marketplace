@@ -214,7 +214,7 @@ export default function EmployerAssignmentsPage({
       }
 
       if (data.success) {
-        if (showToast) showToast(`Đánh giá sinh viên thành công (${rating} ⭐)!`, 'success');
+        if (showToast) showToast(`Đánh giá sinh viên thành công (${rating}/5 sao)!`, 'success');
         setSelectedAssignmentForReview(null);
         fetchAssignments();
       } else {
@@ -603,7 +603,7 @@ export default function EmployerAssignmentsPage({
                             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: '#FEF3C7', padding: '4px 10px', borderRadius: 8, border: '1px solid #FDE68A' }}>
                               <Star size={13} fill="#F59E0B" color="#F59E0B" />
                               <span style={{ fontSize: 12.5, fontWeight: 800, color: '#92400E', whiteSpace: 'nowrap' }}>
-                                Đã đánh giá ({assign.my_review_rating || '—'}/5 ⭐)
+                                Đã đánh giá ({assign.my_review_rating || '—'}/5)
                               </span>
                             </div>
                           ) : (
@@ -754,7 +754,7 @@ export default function EmployerAssignmentsPage({
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
               <div>
                 <span style={{ fontSize: 12.5, fontWeight: 800, background: '#FEF3C7', color: '#92400E', padding: '3px 10px', borderRadius: 12 }}>
-                  ⭐ ĐÁNH GIÁ SINH VIÊN PART-TIME
+                  ĐÁNH GIÁ SINH VIÊN PART-TIME
                 </span>
                 <h2 style={{ fontSize: 20, fontWeight: 800, color: 'var(--color-text)', margin: '8px 0 2px 0' }}>
                   Nhận xét & Chấm điểm sau khi xong hợp đồng
@@ -808,11 +808,11 @@ export default function EmployerAssignmentsPage({
                 })}
               </div>
               <div style={{ fontSize: 13, fontWeight: 800, color: '#D97706', marginTop: 6 }}>
-                {rating === 5 && '⭐⭐⭐⭐⭐ Rất xuất sắc (5/5 sao)'}
-                {rating === 4 && '⭐⭐⭐⭐ Tốt, đáp ứng tốt công việc (4/5 sao)'}
-                {rating === 3 && '⭐⭐⭐ Khá, hoàn thành nhiệm vụ (3/5 sao)'}
-                {rating === 2 && '⭐⭐ Cần cải thiện thái độ / kỹ năng (2/5 sao)'}
-                {rating === 1 && '⭐ Không hài lòng (1/5 sao)'}
+                {rating === 5 && 'Rất xuất sắc (5/5 sao)'}
+                {rating === 4 && 'Tốt, đáp ứng tốt công việc (4/5 sao)'}
+                {rating === 3 && 'Khá, hoàn thành nhiệm vụ (3/5 sao)'}
+                {rating === 2 && 'Cần cải thiện thái độ / kỹ năng (2/5 sao)'}
+                {rating === 1 && 'Không hài lòng (1/5 sao)'}
               </div>
             </div>
 

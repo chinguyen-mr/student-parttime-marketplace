@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  User, GraduationCap, Target, Briefcase, Sparkles, Languages, Plus, Trash2, Save, RotateCcw, Loader2, AlertCircle, RefreshCw, MapPin
+  User, GraduationCap, Target, Briefcase, Award, Languages, Plus, Trash2, Save, RotateCcw, Loader2, AlertCircle, RefreshCw, MapPin
 } from 'lucide-react';
 import { API_BASE } from '../../config/api';
 import SkillTagInput from './SkillTagInput';
@@ -404,7 +404,7 @@ export default function StudentProfileForm({ token, email, showToast, onSaved, a
       </Section>
 
       {/* 5. Kỹ năng */}
-      <Section icon={Sparkles} title="Kỹ năng" hint="Gợi ý dựa trên chuyên ngành bạn đã nhập ở phần Học vấn.">
+      <Section icon={Award} title="Kỹ năng" hint="Gợi ý dựa trên chuyên ngành bạn đã nhập ở phần Học vấn.">
         <SkillTagInput value={form.skills} onChange={set('skills')} major={form.major} />
       </Section>
 

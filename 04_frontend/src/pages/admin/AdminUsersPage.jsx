@@ -680,7 +680,7 @@ export default function AdminUsersPage({
                 fontWeight: 700,
                 marginBottom: 16
               }}>
-                ⚠️ Lưu ý: Hệ thống bắt buộc phải duy trì tối thiểu 1 Quản trị viên ACTIVE. Không thể khóa Admin cuối cùng.
+                Lưu ý: Hệ thống bắt buộc phải duy trì tối thiểu 1 Quản trị viên ACTIVE. Không thể khóa Admin cuối cùng.
               </div>
             )}
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { User, MapPin, GraduationCap, Target, Briefcase, Sparkles, Languages } from 'lucide-react';
+import { User, MapPin, GraduationCap, Target, Briefcase, Award, Languages } from 'lucide-react';
 import { resolveFileUrl } from '../../config/api';
 
 const WORK_TYPE_LABEL = { PART_TIME: 'Bán thời gian (Part-time)', FULL_TIME: 'Toàn thời gian (Full-time)' };
@@ -127,7 +127,7 @@ export default function ProfileSnapshotView({ profile }) {
         )}
       </Block>
 
-      <Block icon={Sparkles} title="Kỹ năng">
+      <Block icon={Award} title="Kỹ năng">
         {skills.length === 0 ? <div style={{ fontSize: 13, color: '#94A3B8' }}>Chưa cập nhật</div> : (
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>{skills.map(s => <span key={s} style={chip}>{s}</span>)}</div>
         )}

@@ -629,7 +629,7 @@ export default function ApplicationDetailPage({
                   style={{ width: '100%', padding: '10px 12px', borderRadius: 8, border: '1.5px solid var(--color-border)', fontSize: 13.5, resize: 'vertical' }}
                 />
                 <div style={{ fontSize: 12, color: '#64748B', marginTop: 4 }}>
-                  ℹ️ Lý do này sẽ được gửi trực tiếp đến Nhà tuyển dụng để họ nắm thông tin.
+                  Lý do này sẽ được gửi trực tiếp đến Nhà tuyển dụng để họ nắm thông tin.
                 </div>
               </div>
 

@@ -11,7 +11,7 @@ import {
   Share2,
   ShieldCheck,
   ChevronRight,
-  Sparkles,
+  Gift,
   AlertCircle,
   FileText,
   Edit3,
@@ -480,7 +480,7 @@ export default function JobDetailPage({
                     gap: 4
                   }}
                 >
-                  ⏳ Sắp hết hạn ({diffDays === 0 ? 'Hôm nay' : `Còn ${diffDays} ngày`})
+                  Sắp hết hạn ({diffDays === 0 ? 'Hôm nay' : `Còn ${diffDays} ngày`})
                 </span>
               ) : diffDays !== null ? (
                 <span
@@ -516,12 +516,12 @@ export default function JobDetailPage({
             {/* Tóm tắt nhanh: Nhà tuyển dụng — Địa điểm — Hình thức làm việc */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 14, flexWrap: 'wrap', color: 'var(--color-text-secondary)', fontSize: 14 }}>
               <span style={{ fontWeight: 700, color: 'var(--color-primary)' }}>
-                🏢 {companyDisplayName}
+                {companyDisplayName}
               </span>
               <span>•</span>
-              <span>📍 {currentJob.location || 'TP. Hồ Chí Minh'}</span>
+              <span>{currentJob.location || 'TP. Hồ Chí Minh'}</span>
               <span>•</span>
-              <span>💼 {getWorkTypeLabel()}</span>
+              <span>{getWorkTypeLabel()}</span>
             </div>
           </div>
         </div>
@@ -624,7 +624,7 @@ export default function JobDetailPage({
                 gap: 8,
               }}
             >
-              <Sparkles size={18} color="#F2A184" /> Quyền lợi được hưởng
+              <Gift size={18} color="#F2A184" /> Quyền lợi được hưởng
             </h2>
 
             <div style={{ fontSize: 14.5, color: '#334155', lineHeight: 1.75, whiteSpace: 'pre-line' }}>
@@ -734,7 +734,7 @@ export default function JobDetailPage({
                 {isExpired ? (
                   <span style={{ color: '#DC2626', fontWeight: 700 }}>Đã hết hạn</span>
                 ) : isUrgent ? (
-                  <span style={{ color: '#D97706', fontWeight: 700 }}>⏳ Sắp hết hạn</span>
+                  <span style={{ color: '#D97706', fontWeight: 700 }}>Sắp hết hạn</span>
                 ) : (
                   <span style={{ color: '#047857', fontWeight: 700 }}>Đang nhận hồ sơ</span>
                 )}
@@ -1184,7 +1184,7 @@ export default function JobDetailPage({
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12 }}>
                     <strong style={{ color: 'var(--color-primary)' }}>{salaryFormatted}</strong>
-                    <span style={{ color: '#64748B' }}>📍 {relJob.location?.split(',')[0]}</span>
+                    <span style={{ color: '#64748B' }}>{relJob.location?.split(',')[0]}</span>
                   </div>
                 </div>
               );

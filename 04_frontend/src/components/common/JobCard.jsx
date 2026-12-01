@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { MapPin, Heart, Sparkles, BadgeCheck, CalendarClock, Users } from 'lucide-react';
+import { MapPin, Heart, CalendarCheck, BadgeCheck, CalendarClock, Users } from 'lucide-react';
 import { motion } from 'motion/react';
 import CompanyLogo from './CompanyLogo';
 import useTilt from '../motion/useTilt';
@@ -250,7 +250,7 @@ export default function JobCard({
                   color: job.matching_score >= 85 ? '#15803d' : job.matching_score >= 60 ? '#6b21a8' : '#c2410c',
                 }}
               >
-                <Sparkles size={13} />
+                <CalendarCheck size={13} />
                 {job.badge_label || `Độ phù hợp: ${job.matching_score}%`}
               </span>
               <span

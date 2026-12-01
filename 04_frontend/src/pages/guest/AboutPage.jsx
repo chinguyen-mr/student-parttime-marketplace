@@ -236,7 +236,7 @@ export default function AboutPage({
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 16, marginBottom: 28 }}>
                   <div style={{ background: '#FAF8FC', border: '1.5px solid #EAE5F0', borderRadius: 12, padding: 18 }}>
                     <div style={{ fontSize: 16, fontWeight: 800, color: '#5B4E8A', marginBottom: 8 }}>
-                      🎯 Sứ mệnh của chúng tôi
+                      Sứ mệnh của chúng tôi
                     </div>
                     <div style={{ fontSize: 13.5, color: '#4B5563', lineHeight: 1.6 }}>
                       Tạo dựng một cầu nối minh bạch, an toàn và tự động hóa cao nhất giữa hàng nghìn sinh viên năng động và cộng đồng doanh nghiệp uy tín, bảo đảm tiêu chí "Học không gián đoạn, làm có thù lao xứng đáng".
@@ -245,7 +245,7 @@ export default function AboutPage({
 
                   <div style={{ background: '#FFF9F6', border: '1.5px solid #F5DCD0', borderRadius: 12, padding: 18 }}>
                     <div style={{ fontSize: 16, fontWeight: 800, color: '#9A4A26', marginBottom: 8 }}>
-                      🌟 Tầm nhìn chiến lược
+                      Tầm nhìn chiến lược
                     </div>
                     <div style={{ fontSize: 13.5, color: '#4B5563', lineHeight: 1.6 }}>
                       Trở thành giải pháp hướng nghiệp và việc làm part-time số 1 tại các trường đại học, số hóa hoàn toàn từ khâu khai báo thời khóa biểu, đối chiếu ca làm việc đến ký kết thỏa thuận điện tử và nhận xét 2 chiều.
@@ -260,7 +260,7 @@ export default function AboutPage({
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: 14, marginBottom: 24 }}>
                   {[
                     { title: '1. Lịch học là ưu tiên số 1', desc: 'Không cần dò tìm thủ công. Hệ thống tự loại bỏ mọi công việc trùng khung giờ lên lớp hay lịch thi học kỳ.' },
-                    { title: '2. 100% Không thu phí sinh viên', desc: 'Sinh viên tìm việc, nhận gợi ý AI và ứng tuyển hoàn toàn miễn phí, tuyệt đối không có phí cọc hay phí môi giới.' },
+                    { title: '2. 100% Không thu phí sinh viên', desc: 'Sinh viên tìm việc, nhận gợi ý việc làm và ứng tuyển hoàn toàn miễn phí, tuyệt đối không có phí cọc hay phí môi giới.' },
                     { title: '3. Doanh nghiệp & Tin tuyển dụng kiểm duyệt', desc: 'Mọi bài đăng đều phải công khai mức thù lao rõ ràng theo giờ hoặc theo dự án, có địa chỉ và mã số thuế xác thực.' },
                     { title: '4. Tích lũy uy tín & Hồ sơ năng lực', desc: 'Mỗi công việc hoàn thành đều được nhà tuyển dụng xác nhận và đánh giá sao, tạo thành CV thực tế giá trị cho hồ sơ xin việc tương lai.' }
                   ].map((v, i) => (
@@ -374,7 +374,7 @@ export default function AboutPage({
                 </h2>
 
                 <h3 style={{ fontSize: 18, fontWeight: 800, color: '#7565A8', margin: '20px 0 12px 0', display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span>🎓 Dành Cho Sinh Viên Tìm Việc (Quy trình 5 bước)</span>
+                  <span>Dành Cho Sinh Viên Tìm Việc (Quy trình 5 bước)</span>
                 </h3>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 28 }}>
@@ -410,7 +410,7 @@ export default function AboutPage({
                 </div>
 
                 <h3 style={{ fontSize: 18, fontWeight: 800, color: '#9A4A26', margin: '24px 0 12px 0', display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span>🏢 Dành Cho Nhà Tuyển Dụng (Quy trình 4 bước)</span>
+                  <span>Dành Cho Nhà Tuyển Dụng (Quy trình 4 bước)</span>
                 </h3>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -789,21 +789,21 @@ export default function AboutPage({
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: 14, marginBottom: 20 }}>
                   <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: 8, padding: 14 }}>
-                    <div style={{ fontWeight: 800, color: '#7565A8', marginBottom: 4 }}>🔐 Mã hóa dữ liệu</div>
+                    <div style={{ fontWeight: 800, color: '#7565A8', marginBottom: 4 }}>Mã hóa dữ liệu</div>
                     <div style={{ fontSize: 13, color: '#4B5563', lineHeight: 1.55 }}>
                       Mật khẩu và thông tin đăng nhập được mã hóa bất đối xứng qua thuật toán băm <code>bcrypt</code> với độ an toàn cao.
                     </div>
                   </div>
 
                   <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: 8, padding: 14 }}>
-                    <div style={{ fontWeight: 800, color: '#7565A8', marginBottom: 4 }}>🛡️ Ẩn thông tin nhạy cảm</div>
+                    <div style={{ fontWeight: 800, color: '#7565A8', marginBottom: 4 }}>Ẩn thông tin nhạy cảm</div>
                     <div style={{ fontSize: 13, color: '#4B5563', lineHeight: 1.55 }}>
                       Số điện thoại và email cá nhân của sinh viên được bảo vệ và chỉ chia sẻ cho NTD sau khi đơn ứng tuyển được chấp nhận hợp lệ.
                     </div>
                   </div>
 
                   <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: 8, padding: 14 }}>
-                    <div style={{ fontWeight: 800, color: '#7565A8', marginBottom: 4 }}>🚫 Không thương mại hóa dữ liệu</div>
+                    <div style={{ fontWeight: 800, color: '#7565A8', marginBottom: 4 }}>Không thương mại hóa dữ liệu</div>
                     <div style={{ fontSize: 13, color: '#4B5563', lineHeight: 1.55 }}>
                       JobNest tuyệt đối không chia sẻ, mua bán hay chuyển giao hồ sơ người dùng cho các bên quảng cáo hoặc dịch vụ spam thứ ba.
                     </div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, Sparkles, Home, LogIn } from 'lucide-react';
+import { CheckCircle2, ListChecks, Home, LogIn } from 'lucide-react';
 
 export default function RegisterSuccessPage({
   user = null,
@@ -88,7 +88,7 @@ export default function RegisterSuccessPage({
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
-              <Sparkles size={16} color="#7565A8" />
+              <ListChecks size={16} color="#7565A8" />
               <span style={{ fontSize: 13, fontWeight: 700, color: '#0F172A', textTransform: 'uppercase' }}>
                 {activeRole === 'EMPLOYER' ? 'Gợi ý cho Nhà tuyển dụng' : '3 bước khởi đầu cho Sinh viên'}
               </span>

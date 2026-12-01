@@ -295,7 +295,7 @@ export default function JobCard({
         <div style={{ fontSize: 17, fontWeight: 800, color: salaryNum ? 'var(--color-primary)' : 'var(--color-text)', letterSpacing: '-0.01em' }}>
           {formatSalary(job)}
         </div>
-        <div style={{ fontSize: 12, color: 'var(--color-text-secondary, #64748B)', marginTop: 2 }}>{salaryCaption(job)}</div>
+        <div className="jn-jc-caption" style={{ fontSize: 12, color: 'var(--color-text-secondary, #64748B)', marginTop: 2 }}>{salaryCaption(job)}</div>
       </div>
 
       {/* Thông tin chính: địa điểm, hình thức, kinh nghiệm, cấp bậc */}

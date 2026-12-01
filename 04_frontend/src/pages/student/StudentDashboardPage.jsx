@@ -1234,7 +1234,7 @@ export default function StudentDashboardPage({
                   {[
                     { id: 'ALL', label: 'Tất cả' },
                     { id: 'PENDING', label: 'Chờ duyệt' },
-                    { id: 'ACCEPTED', label: 'Đã duyệt' },
+                    { id: 'ACCEPTED', label: 'Được nhận' },
                     { id: 'REJECTED', label: 'Bị từ chối' }
                   ].map((filterItem) => (
                     <button

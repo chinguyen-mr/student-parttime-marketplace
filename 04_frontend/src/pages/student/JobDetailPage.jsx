@@ -362,6 +362,7 @@ export default function JobDetailPage({
           "Tiêu đề Job: Tên Job — Nhà tuyển dụng — Mức lương — Địa điểm — Hạn ứng tuyển"
           ========================================================================= */}
       <div
+        className="jn-job-hero"
         style={{
           background: '#ffffff',
           borderRadius: 16,
@@ -375,6 +376,7 @@ export default function JobDetailPage({
       >
         {/* Banner Ảnh bìa (job_banner_url) với fallback tự động */}
         <div
+          className="jn-job-hero-banner"
           style={{
             width: 'calc(100% + 56px)',
             height: 140,
@@ -417,7 +419,7 @@ export default function JobDetailPage({
           />
 
           {/* Tiêu đề & Tóm tắt nhanh */}
-          <div style={{ flex: 1, minWidth: 280 }}>
+          <div style={{ flex: 1, minWidth: 'min(100%, 280px)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8, flexWrap: 'wrap' }}>
               <span
                 style={{
@@ -501,7 +503,9 @@ export default function JobDetailPage({
 
             {/* Tiêu đề Job (k162) */}
             <h1
+              className="jn-job-title"
               style={{
+                overflowWrap: 'anywhere',
                 fontSize: 24,
                 fontWeight: 800,
                 color: 'var(--color-text)',
@@ -514,14 +518,10 @@ export default function JobDetailPage({
             </h1>
 
             {/* Tóm tắt nhanh: Nhà tuyển dụng — Địa điểm — Hình thức làm việc */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 14, flexWrap: 'wrap', color: 'var(--color-text-secondary)', fontSize: 14 }}>
-              <span style={{ fontWeight: 700, color: 'var(--color-primary)' }}>
-                {companyDisplayName}
-              </span>
-              <span>•</span>
-              <span>{currentJob.location || 'TP. Hồ Chí Minh'}</span>
-              <span>•</span>
-              <span>{getWorkTypeLabel()}</span>
+            {/* Một dòng chữ liền để dấu • xuống dòng cùng chữ, không đứng lẻ */}
+            <div style={{ marginBottom: 14, color: 'var(--color-text-secondary)', fontSize: 14, lineHeight: 1.5, overflowWrap: 'anywhere' }}>
+              <span style={{ fontWeight: 700, color: 'var(--color-primary)' }}>{companyDisplayName}</span>
+              {' • '}{currentJob.location || 'TP. Hồ Chí Minh'}{' • '}{getWorkTypeLabel()}
             </div>
           </div>
         </div>

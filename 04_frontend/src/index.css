@@ -913,13 +913,13 @@ input::placeholder, textarea::placeholder {
   }
   table:not(.jn-table-fit) td {
     display: block !important; width: auto !important; max-width: none !important; text-align: left !important;
-    padding: 9px 0 !important; border: 0 !important; border-bottom: 1px dashed var(--color-border) !important; overflow-wrap: anywhere;
+    padding: 6px 0 !important; border: 0 !important; border-bottom: 1px dashed var(--color-border) !important; overflow-wrap: anywhere;
   }
   table:not(.jn-table-fit) td:last-child { border-bottom: 0 !important; }
   /* Nhãn bên trái, giá trị bên phải (thẻ ngắn bằng nửa so với nhãn nằm trên) */
-  table:not(.jn-table-fit) td[data-label]:not([data-label=""]) { position: relative; padding-left: 36% !important; min-height: 38px; }
+  table:not(.jn-table-fit) td[data-label]:not([data-label=""]) { position: relative; padding-left: 34% !important; min-height: 30px; }
   table:not(.jn-table-fit) td[data-label]:not([data-label=""])::before {
-    content: attr(data-label); position: absolute; left: 0; top: 10px; width: calc(36% - 10px);
+    content: attr(data-label); position: absolute; left: 0; top: 7px; width: calc(34% - 10px);
     font-size: 11px; font-weight: 700; letter-spacing: 0.3px; line-height: 1.35; text-transform: uppercase; color: var(--color-text-secondary);
   }
   /* Ô trống (VD ô chỉ có checkbox) không chiếm chỗ thừa */
@@ -1048,4 +1048,41 @@ input::placeholder, textarea::placeholder {
   }
   .jn-tilt, .jn-hero-showcase { transform: none !important; }
   .jn-reveal.is-pending { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   ĐIỆN THOẠI (≤ 640px): gọn lề, thẻ thấp hơn, nhìn được nhiều nội dung hơn.
+   (Thu nhỏ chữ toàn trang ~12% nằm ở script viewport trong index.html.)
+   ========================================================================== */
+@media (max-width: 640px) {
+  /* Trang chủ: bớt lề lồng nhau — trước đây cột chữ trong thẻ chỉ còn ~100px */
+  .home-page-container { padding: 10px 12px 40px !important; }
+  .home-page-container > section { margin-bottom: 28px !important; }
+  .home-page-container > section.jn-reveal[style*="padding"] { padding: 20px 14px !important; border-radius: 16px !important; }
+  .home-page-container > section.jn-reveal div[style*="padding: 2"] { padding: 14px !important; }
+  .home-page-container > section.jn-reveal > div[style*="margin: 0px auto 3"] { margin-bottom: 18px !important; }
+
+  /* Ngành nghề & 5 bước: 2 cột thay vì 1 thẻ/hàng */
+  #categories > div:last-child, #how-it-works > div:last-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important;
+  }
+  #categories [role="button"] { padding: 12px !important; flex-direction: column; align-items: flex-start !important; gap: 8px !important; }
+  #categories [role="button"] > div { width: 100%; }
+  #categories [role="button"] > div > div { white-space: normal !important; }
+
+  /* Lịch rảnh: đủ 7 ngày trong một màn hình, không phải vuốt ngang */
+  .jn-avail-table { min-width: 0 !important; }
+  .jn-avail-table th:first-child { width: 62px !important; padding: 8px 4px 8px 6px !important; }
+  .jn-avail-table td { padding: 3px !important; }
+  .jn-avail-table td button { height: 34px !important; }
+  .jn-avail-table thead button { padding: 2px 0 !important; }
+
+  /* Thẻ việc làm: cả thẻ bấm được → bỏ nút "Xem chi tiết" và dòng chú thích lương */
+  .jn-job-card { padding: 14px !important; }
+  .jn-job-card .jn-jc-caption, .jn-job-card .jn-job-card-cta { display: none !important; }
+
+  /* Chi tiết việc làm */
+  .jn-job-hero { padding: 16px !important; }
+  .jn-job-hero-banner { width: calc(100% + 32px) !important; height: 110px !important; margin: -16px -16px 14px !important; }
+  .jn-job-title { font-size: 20px !important; }
 }
